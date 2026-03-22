@@ -1,0 +1,1027 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Polusi Lingkungan - Website Kelompok</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg: #0b1220;
+      --bg2: #111a2e;
+      --card: rgba(255,255,255,0.08);
+      --card-solid: #ffffff;
+      --text: #eaf2ff;
+      --muted: #a7b4cc;
+      --line: rgba(255,255,255,0.12);
+      --blue: #5ab2ff;
+      --cyan: #67e8f9;
+      --green: #8ddf65;
+      --yellow: #ffd54f;
+      --orange: #ff9a4d;
+      --red: #ff6b6b;
+      --shadow: 0 20px 50px rgba(0,0,0,0.25);
+      --radius: 24px;
+    }
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      scroll-behavior:smooth;
+    }
+
+    body{
+      font-family:'Poppins', sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(90,178,255,0.18), transparent 30%),
+        radial-gradient(circle at top right, rgba(103,232,249,0.12), transparent 28%),
+        linear-gradient(180deg, #09111f 0%, #0e1728 45%, #eef4fb 45%, #eef4fb 100%);
+      color:#1f2a3d;
+      overflow-x:hidden;
+    }
+
+    a{
+      text-decoration:none;
+      color:inherit;
+    }
+
+    .container{
+      width:min(1180px, 92%);
+      margin:auto;
+    }
+
+    header{
+      position:sticky;
+      top:0;
+      z-index:1000;
+      backdrop-filter: blur(14px);
+      background: rgba(9,17,31,0.65);
+      border-bottom:1px solid rgba(255,255,255,0.07);
+    }
+
+    .nav{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      padding:18px 0;
+    }
+
+    .logo{
+      display:flex;
+      align-items:center;
+      gap:12px;
+      color:white;
+      font-weight:700;
+      font-size:1.1rem;
+      letter-spacing:0.5px;
+    }
+
+    .logo-badge{
+      width:42px;
+      height:42px;
+      border-radius:14px;
+      display:grid;
+      place-items:center;
+      background: linear-gradient(135deg, var(--blue), var(--cyan));
+      color:#08111d;
+      font-weight:800;
+      box-shadow: 0 10px 20px rgba(90,178,255,0.3);
+    }
+
+    .menu{
+      display:flex;
+      gap:22px;
+      flex-wrap:wrap;
+    }
+
+    .menu a{
+      color:#dbe8ff;
+      font-size:0.95rem;
+      font-weight:500;
+      transition:0.3s;
+    }
+
+    .menu a:hover{
+      color:white;
+    }
+
+    .hero{
+      padding:80px 0 60px;
+      color:white;
+    }
+
+    .hero-wrap{
+      display:grid;
+      grid-template-columns: 1.2fr 0.9fr;
+      gap:30px;
+      align-items:center;
+    }
+
+    .hero-text .tag{
+      display:inline-block;
+      padding:10px 16px;
+      border:1px solid rgba(255,255,255,0.12);
+      border-radius:999px;
+      background:rgba(255,255,255,0.06);
+      color:#cce6ff;
+      font-size:0.9rem;
+      margin-bottom:18px;
+    }
+
+    .hero-text h1{
+      font-size: clamp(2.2rem, 5vw, 4.4rem);
+      line-height:1.05;
+      margin-bottom:18px;
+      font-weight:800;
+    }
+
+    .hero-text p{
+      color:#c0cce0;
+      font-size:1rem;
+      line-height:1.8;
+      max-width:700px;
+      margin-bottom:28px;
+    }
+
+    .hero-buttons{
+      display:flex;
+      gap:14px;
+      flex-wrap:wrap;
+    }
+
+    .btn{
+      padding:14px 22px;
+      border-radius:16px;
+      font-weight:600;
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      transition:0.3s ease;
+    }
+
+    .btn-primary{
+      background: linear-gradient(135deg, var(--blue), var(--cyan));
+      color:#07111d;
+      box-shadow: 0 12px 28px rgba(90,178,255,0.35);
+    }
+
+    .btn-primary:hover{
+      transform:translateY(-3px);
+    }
+
+    .btn-secondary{
+      border:1px solid rgba(255,255,255,0.15);
+      color:white;
+      background:rgba(255,255,255,0.05);
+    }
+
+    .btn-secondary:hover{
+      background:rgba(255,255,255,0.1);
+    }
+
+    .hero-panel{
+      background: rgba(255,255,255,0.08);
+      border:1px solid rgba(255,255,255,0.12);
+      border-radius:30px;
+      padding:24px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(14px);
+    }
+
+    .panel-top{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      margin-bottom:18px;
+    }
+
+    .panel-top h3{
+      font-size:1rem;
+      color:#ffffff;
+    }
+
+    .panel-top span{
+      color:#b6c5de;
+      font-size:0.9rem;
+    }
+
+    .aqi-main{
+      display:grid;
+      grid-template-columns:repeat(3, 1fr);
+      gap:12px;
+      margin-bottom:16px;
+    }
+
+    .aqi-box{
+      background:rgba(255,255,255,0.07);
+      border:1px solid rgba(255,255,255,0.08);
+      border-radius:20px;
+      padding:16px;
+      text-align:center;
+    }
+
+    .aqi-box h4{
+      font-size:0.85rem;
+      color:#bfd0ea;
+      margin-bottom:10px;
+      font-weight:500;
+    }
+
+    .aqi-number{
+      font-size:1.8rem;
+      font-weight:800;
+      color:white;
+    }
+
+    .green{ color: var(--green); }
+    .yellow{ color: var(--yellow); }
+    .orange{ color: var(--orange); }
+
+    .mini-chart{
+      display:grid;
+      grid-template-columns:repeat(8,1fr);
+      gap:8px;
+      align-items:end;
+      height:110px;
+      margin-top:18px;
+    }
+
+    .bar{
+      border-radius:14px 14px 8px 8px;
+      background:linear-gradient(180deg, var(--cyan), var(--blue));
+      opacity:0.9;
+    }
+
+    section{
+      padding:85px 0;
+    }
+
+    .light-section{
+      background:#eef4fb;
+    }
+
+    .section-title{
+      text-align:center;
+      margin-bottom:50px;
+    }
+
+    .section-title .badge{
+      display:inline-block;
+      background:#dcecff;
+      color:#2074d4;
+      font-weight:600;
+      padding:8px 14px;
+      border-radius:999px;
+      margin-bottom:14px;
+      font-size:0.9rem;
+    }
+
+    .section-title h2{
+      font-size:clamp(1.8rem, 4vw, 3rem);
+      color:#13233f;
+      margin-bottom:12px;
+    }
+
+    .section-title p{
+      max-width:760px;
+      margin:auto;
+      color:#61708b;
+      line-height:1.8;
+    }
+
+    .about-card{
+      background:white;
+      border-radius:30px;
+      box-shadow:0 20px 50px rgba(15,35,63,0.08);
+      padding:38px;
+      display:grid;
+      grid-template-columns:1.2fr 0.8fr;
+      gap:24px;
+      align-items:center;
+    }
+
+    .about-card h3{
+      font-size:1.6rem;
+      color:#13233f;
+      margin-bottom:14px;
+    }
+
+    .about-card p{
+      color:#5f6f89;
+      line-height:1.9;
+      margin-bottom:14px;
+    }
+
+    .about-side{
+      display:grid;
+      gap:16px;
+    }
+
+    .small-info{
+      background:linear-gradient(135deg,#13233f,#1d355d);
+      color:white;
+      border-radius:24px;
+      padding:20px;
+      min-height:120px;
+    }
+
+    .small-info h4{
+      margin-bottom:10px;
+      font-size:1rem;
+    }
+
+    .small-info p{
+      color:#d9e6ff;
+      font-size:0.92rem;
+      line-height:1.7;
+    }
+
+    .card-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+      gap:22px;
+    }
+
+    .modern-card{
+      background:white;
+      border-radius:26px;
+      padding:26px;
+      box-shadow:0 16px 35px rgba(15,35,63,0.08);
+      transition:0.35s ease;
+      border:1px solid #e8eef8;
+    }
+
+    .modern-card:hover{
+      transform:translateY(-10px);
+      box-shadow:0 24px 50px rgba(15,35,63,0.12);
+    }
+
+    .icon{
+      width:58px;
+      height:58px;
+      border-radius:18px;
+      display:grid;
+      place-items:center;
+      font-size:1.4rem;
+      margin-bottom:18px;
+      background:linear-gradient(135deg,#d9eeff,#edf7ff);
+    }
+
+    .modern-card h3{
+      font-size:1.2rem;
+      color:#13233f;
+      margin-bottom:10px;
+    }
+
+    .modern-card p{
+      color:#63738c;
+      line-height:1.8;
+      font-size:0.95rem;
+    }
+
+    .stats-area{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:24px;
+      margin-top:18px;
+    }
+
+    .stats-card{
+      background:white;
+      border-radius:28px;
+      padding:28px;
+      box-shadow:0 18px 45px rgba(15,35,63,0.08);
+      border:1px solid #e7eef8;
+    }
+
+    .stats-card h3{
+      font-size:1.4rem;
+      color:#162742;
+      margin-bottom:8px;
+    }
+
+    .stats-card p{
+      color:#687894;
+      margin-bottom:24px;
+    }
+
+    .hourly{
+      display:grid;
+      grid-template-columns:repeat(6,1fr);
+      gap:12px;
+    }
+
+    .hour-box{
+      background:#f5f9ff;
+      border:1px solid #e3ecfa;
+      border-radius:18px;
+      padding:14px 10px;
+      text-align:center;
+    }
+
+    .hour-box .time{
+      font-size:0.86rem;
+      color:#667792;
+      margin-bottom:8px;
+    }
+
+    .hour-box .score{
+      display:inline-block;
+      min-width:48px;
+      padding:7px 10px;
+      border-radius:12px;
+      font-weight:700;
+      color:#17304f;
+      background:#a6db62;
+      margin-bottom:10px;
+    }
+
+    .hour-box .meta{
+      font-size:0.86rem;
+      color:#60718b;
+      line-height:1.6;
+    }
+
+    .ranking-list{
+      display:grid;
+      gap:12px;
+    }
+
+    .rank-item{
+      display:grid;
+      grid-template-columns:44px 1fr auto;
+      align-items:center;
+      gap:14px;
+      padding:14px 16px;
+      border-radius:18px;
+      background:#f7fbff;
+      border:1px solid #e5eefb;
+    }
+
+    .rank-num{
+      width:38px;
+      height:38px;
+      border-radius:12px;
+      display:grid;
+      place-items:center;
+      background:#edf5ff;
+      color:#1d5db8;
+      font-weight:700;
+    }
+
+    .rank-city{
+      font-weight:600;
+      color:#213552;
+    }
+
+    .rank-aqi{
+      font-weight:700;
+      padding:8px 14px;
+      border-radius:12px;
+      color:#17304f;
+      background:#ffd34f;
+    }
+
+    .rank-aqi.orange{
+      background:#ff9a4d;
+      color:white;
+    }
+
+    .rank-aqi.green{
+      background:#a6db62;
+      color:#17304f;
+    }
+
+    .team-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+      gap:22px;
+    }
+
+    .team-card{
+      background:white;
+      border-radius:28px;
+      padding:28px 22px;
+      text-align:center;
+      box-shadow:0 18px 40px rgba(15,35,63,0.08);
+      border:1px solid #e8eef8;
+      transition:0.35s;
+    }
+
+    .team-card:hover{
+      transform:translateY(-10px);
+    }
+
+    .avatar{
+      width:90px;
+      height:90px;
+      margin:0 auto 16px;
+      border-radius:50%;
+      background:linear-gradient(135deg,#5ab2ff,#67e8f9);
+      display:grid;
+      place-items:center;
+      color:#08203a;
+      font-size:1.7rem;
+      font-weight:800;
+      box-shadow:0 12px 25px rgba(90,178,255,0.28);
+    }
+
+    .team-card h3{
+      color:#13233f;
+      margin-bottom:8px;
+      font-size:1.08rem;
+    }
+
+    .team-card p{
+      color:#667792;
+      font-size:0.94rem;
+      margin-bottom:10px;
+    }
+
+    .team-card span{
+      display:inline-block;
+      padding:8px 12px;
+      border-radius:999px;
+      background:#edf5ff;
+      color:#2168c8;
+      font-size:0.84rem;
+      font-weight:600;
+    }
+
+    footer{
+      background:#09111f;
+      color:white;
+      padding:30px 0;
+      text-align:center;
+      margin-top:20px;
+    }
+
+    footer p{
+      color:#b8c8df;
+      line-height:1.8;
+      font-size:0.95rem;
+    }
+
+    @media (max-width: 992px){
+      .hero-wrap,
+      .about-card,
+      .stats-area{
+        grid-template-columns:1fr;
+      }
+
+      .hero{
+        padding-top:60px;
+      }
+    }
+
+    @media (max-width: 768px){
+      .menu{
+        gap:14px;
+        justify-content:center;
+      }
+
+      .nav{
+        flex-direction:column;
+        gap:14px;
+      }
+
+      .aqi-main,
+      .hourly{
+        grid-template-columns:repeat(2,1fr);
+      }
+
+      .about-card,
+      .stats-card,
+      .modern-card,
+      .team-card{
+        border-radius:22px;
+      }
+
+      .hero-text h1{
+        line-height:1.15;
+      }
+    }
+
+    @media (max-width: 480px){
+      .aqi-main,
+      .hourly{
+        grid-template-columns:1fr 1fr;
+      }
+
+      .hero-buttons{
+        flex-direction:column;
+      }
+
+      .btn{
+        justify-content:center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container nav">
+      <div class="logo">
+        <div class="logo-badge">P</div>
+        <span>Polusi Lingkungan</span>
+      </div>
+      <nav class="menu">
+        <a href="#pengertian">Pengertian</a>
+        <a href="#jenis">Jenis</a>
+        <a href="#dampak">Dampak</a>
+        <a href="#solusi">Solusi</a>
+        <a href="#kelompok">Kelompok</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container hero-wrap">
+      <div class="hero-text">
+        <div class="tag">Website Edukasi • Tema Polusi Modern</div>
+        <h1>Kenali Polusi, Pahami Dampaknya, dan Temukan Solusinya</h1>
+        <p>
+          Polusi lingkungan adalah masalah serius yang memengaruhi kualitas udara, air, tanah,
+          dan kesehatan manusia. Lewat website ini, kami menyajikan informasi singkat, jelas,
+          dan modern agar lebih mudah dipahami.
+        </p>
+        <div class="hero-buttons">
+          <a href="#pengertian" class="btn btn-primary">Mulai Belajar</a>
+          <a href="#kelompok" class="btn btn-secondary">Lihat Kelompok</a>
+        </div>
+      </div>
+
+      <div class="hero-panel">
+        <div class="panel-top">
+          <div>
+            <h3>Data Polusi Hari Ini</h3>
+            <span>Contoh tampilan ala AQI modern</span>
+          </div>
+        </div>
+
+        <div class="aqi-main">
+          <div class="aqi-box">
+            <h4>Kualitas Udara</h4>
+            <div class="aqi-number green">47</div>
+          </div>
+          <div class="aqi-box">
+            <h4>Suhu</h4>
+            <div class="aqi-number">26°</div>
+          </div>
+          <div class="aqi-box">
+            <h4>Kelembapan</h4>
+            <div class="aqi-number yellow">80%</div>
+          </div>
+        </div>
+
+        <div class="mini-chart">
+          <div class="bar" style="height:45%"></div>
+          <div class="bar" style="height:52%"></div>
+          <div class="bar" style="height:48%"></div>
+          <div class="bar" style="height:60%"></div>
+          <div class="bar" style="height:70%"></div>
+          <div class="bar" style="height:67%"></div>
+          <div class="bar" style="height:74%"></div>
+          <div class="bar" style="height:58%"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="pengertian" class="light-section">
+    <div class="container">
+      <div class="section-title">
+        <div class="badge">01 • Pengertian</div>
+        <h2>Apa Itu Polusi?</h2>
+        <p>
+          Polusi adalah kondisi ketika lingkungan tercemar oleh zat, energi, suara, atau bahan lain
+          yang menyebabkan kualitas lingkungan menurun dan membahayakan makhluk hidup.
+        </p>
+      </div>
+
+      <div class="about-card">
+        <div>
+          <h3>Polusi mengganggu keseimbangan lingkungan</h3>
+          <p>
+            Polusi terjadi ketika udara, air, tanah, atau lingkungan sekitar mengalami pencemaran
+            akibat aktivitas manusia maupun faktor lainnya. Keberadaan bahan pencemar ini dapat
+            merusak ekosistem, menurunkan kualitas hidup, dan memicu berbagai masalah kesehatan.
+          </p>
+          <p>
+            Dalam kehidupan sehari-hari, polusi bisa kita jumpai dari asap kendaraan, sampah plastik,
+            limbah industri, kebisingan lalu lintas, hingga pembakaran sampah sembarangan. Karena itu,
+            pemahaman tentang polusi sangat penting agar masyarakat lebih sadar menjaga lingkungan.
+          </p>
+        </div>
+
+        <div class="about-side">
+          <div class="small-info">
+            <h4>Fakta Singkat</h4>
+            <p>Polusi tidak hanya merusak alam, tapi juga berdampak langsung pada kesehatan manusia dan kualitas hidup.</p>
+          </div>
+          <div class="small-info">
+            <h4>Tujuan Website</h4>
+            <p>Memberikan informasi sederhana, menarik, dan mudah dipahami tentang polusi lingkungan.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="jenis" class="light-section">
+    <div class="container">
+      <div class="section-title">
+        <div class="badge">02 • Jenis Polusi</div>
+        <h2>Jenis-Jenis Polusi Lingkungan</h2>
+        <p>
+          Polusi memiliki beberapa bentuk yang sering terjadi dalam kehidupan sehari-hari. Masing-masing
+          memiliki sumber dan dampak yang berbeda.
+        </p>
+      </div>
+
+      <div class="card-grid">
+        <div class="modern-card">
+          <div class="icon">🌫️</div>
+          <h3>Polusi Udara</h3>
+          <p>
+            Disebabkan oleh asap kendaraan, asap pabrik, pembakaran sampah, dan kebakaran hutan.
+            Polusi udara dapat menurunkan kualitas udara dan mengganggu sistem pernapasan.
+          </p>
+        </div>
+
+        <div class="modern-card">
+          <div class="icon">💧</div>
+          <h3>Polusi Air</h3>
+          <p>
+            Terjadi karena limbah rumah tangga, limbah industri, serta sampah yang dibuang ke sungai,
+            danau, atau laut sehingga air menjadi tercemar dan tidak layak digunakan.
+          </p>
+        </div>
+
+        <div class="modern-card">
+          <div class="icon">🌱</div>
+          <h3>Polusi Tanah</h3>
+          <p>
+            Disebabkan oleh sampah anorganik, pestisida, bahan kimia berbahaya, dan limbah yang masuk
+            ke tanah lalu merusak kesuburan serta ekosistem di dalamnya.
+          </p>
+        </div>
+
+        <div class="modern-card">
+          <div class="icon">🔊</div>
+          <h3>Polusi Suara</h3>
+          <p>
+            Berasal dari kendaraan, mesin pabrik, pesawat, dan suara keras lainnya yang menimbulkan
+            kebisingan serta mengganggu kenyamanan dan kesehatan manusia.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="dampak" class="light-section">
+    <div class="container">
+      <div class="section-title">
+        <div class="badge">03 • Dampak</div>
+        <h2>Dampak Polusi Terhadap Kehidupan</h2>
+        <p>
+          Dampak polusi sangat luas, mulai dari gangguan kesehatan manusia hingga kerusakan lingkungan
+          dan menurunnya kualitas hidup masyarakat.
+        </p>
+      </div>
+
+      <div class="card-grid">
+        <div class="modern-card">
+          <div class="icon">🫁</div>
+          <h3>Gangguan Kesehatan</h3>
+          <p>
+            Polusi dapat menyebabkan batuk, iritasi mata, asma, infeksi saluran pernapasan, hingga
+            penyakit paru-paru jika terpapar dalam jangka panjang.
+          </p>
+        </div>
+
+        <div class="modern-card">
+          <div class="icon">🐟</div>
+          <h3>Kerusakan Ekosistem</h3>
+          <p>
+            Air dan tanah yang tercemar dapat membunuh hewan dan tumbuhan, mengganggu habitat, dan
+            merusak rantai makanan di alam.
+          </p>
+        </div>
+
+        <div class="modern-card">
+          <div class="icon">🌍</div>
+          <h3>Pemanasan Global</h3>
+          <p>
+            Peningkatan gas buang dan emisi karbon di udara dapat memperkuat efek rumah kaca yang
+            berkontribusi pada perubahan iklim global.
+          </p>
+        </div>
+
+        <div class="modern-card">
+          <div class="icon">🏙️</div>
+          <h3>Kualitas Hidup Menurun</h3>
+          <p>
+            Lingkungan yang kotor, bising, dan tercemar membuat masyarakat tidak nyaman, rentan sakit,
+            serta menurunkan kesejahteraan hidup.
+          </p>
+        </div>
+      </div>
+
+      <div class="stats-area">
+        <div class="stats-card">
+          <h3>Prakiraan Indeks Kualitas Udara</h3>
+          <p>Contoh tampilan data per jam yang dibuat dengan gaya modern.</p>
+          <div class="hourly">
+            <div class="hour-box">
+              <div class="time">06.00</div>
+              <div class="score">47</div>
+              <div class="meta">22°<br>5 km/h</div>
+            </div>
+            <div class="hour-box">
+              <div class="time">07.00</div>
+              <div class="score">48</div>
+              <div class="meta">23°<br>4 km/h</div>
+            </div>
+            <div class="hour-box">
+              <div class="time">08.00</div>
+              <div class="score">50</div>
+              <div class="meta">26°<br>5 km/h</div>
+            </div>
+            <div class="hour-box">
+              <div class="time">09.00</div>
+              <div class="score">45</div>
+              <div class="meta">27°<br>6 km/h</div>
+            </div>
+            <div class="hour-box">
+              <div class="time">10.00</div>
+              <div class="score">52</div>
+              <div class="meta">28°<br>6 km/h</div>
+            </div>
+            <div class="hour-box">
+              <div class="time">11.00</div>
+              <div class="score">56</div>
+              <div class="meta">29°<br>7 km/h</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="stats-card">
+          <h3>Ranking Kota Paling Berpolusi</h3>
+          <p>Contoh tabel ranking kota dengan tampilan rapi dan informatif.</p>
+          <div class="ranking-list">
+            <div class="rank-item">
+              <div class="rank-num">1</div>
+              <div class="rank-city">Bandung</div>
+              <div class="rank-aqi orange">122</div>
+            </div>
+            <div class="rank-item">
+              <div class="rank-num">2</div>
+              <div class="rank-city">Pekanbaru</div>
+              <div class="rank-aqi">91</div>
+            </div>
+            <div class="rank-item">
+              <div class="rank-num">3</div>
+              <div class="rank-city">Serpong</div>
+              <div class="rank-aqi">79</div>
+            </div>
+            <div class="rank-item">
+              <div class="rank-num">4</div>
+              <div class="rank-city">Tangerang</div>
+              <div class="rank-aqi">77</div>
+            </div>
+            <div class="rank-item">
+              <div class="rank-num">5</div>
+              <div class="rank-city">Bekasi</div>
+              <div class="rank-aqi green">47</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="solusi" class="light-section">
+    <div class="container">
+      <div class="section-title">
+        <div class="badge">04 • Solusi</div>
+        <h2>Solusi untuk Mengurangi Polusi</h2>
+        <p>
+          Polusi bisa dikurangi jika masyarakat memiliki kesadaran dan kebiasaan yang lebih baik dalam
+          menjaga lingkungan sekitar.
+        </p>
+      </div>
+
+      <div class="card-grid">
+        <div class="modern-card">
+          <div class="icon">♻️</div>
+          <h3>Mengelola Sampah</h3>
+          <p>
+            Pisahkan sampah organik dan anorganik, kurangi sampah plastik, dan biasakan mendaur ulang
+            agar limbah tidak menumpuk di lingkungan.
+          </p>
+        </div>
+
+        <div class="modern-card">
+          <div class="icon">🚌</div>
+          <h3>Menggunakan Transportasi Umum</h3>
+          <p>
+            Mengurangi penggunaan kendaraan pribadi dapat menekan emisi gas buang yang menjadi penyebab
+            utama polusi udara di perkotaan.
+          </p>
+        </div>
+
+        <div class="modern-card">
+          <div class="icon">🌳</div>
+          <h3>Menanam Pohon</h3>
+          <p>
+            Pohon membantu menyerap karbon dioksida, menghasilkan oksigen, dan menjaga kualitas udara
+            tetap lebih bersih dan sejuk.
+          </p>
+        </div>
+
+        <div class="modern-card">
+          <div class="icon">🚯</div>
+          <h3>Tidak Membuang Sampah Sembarangan</h3>
+          <p>
+            Kebiasaan sederhana ini sangat penting untuk menjaga sungai, jalan, dan tanah agar tidak
+            tercemar oleh sampah yang sulit terurai.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="kelompok" class="light-section">
+    <div class="container">
+      <div class="section-title">
+        <div class="badge">05 • Data Kelompok</div>
+        <h2>Anggota Kelompok</h2>
+    
+      </div>
+
+      <div class="team-grid">
+        <div class="team-card">
+          <div class="avatar">M</div>
+          <h3>Nama Anggota 1</h3>
+          <p>Moh zaid ramadhan</p>
+          <span>Ketua Kelompok</span>
+        </div>
+
+        <div class="team-card">
+          <div class="avatar">L</div>
+          <h3>Nama Anggota 2</h3>
+          <p>Lutfiyah azra</p>
+          <span>Anggota</span>
+        </div>
+
+        <div class="team-card">
+          <div class="avatar">M</div>
+          <h3>Nama Anggota 3</h3>
+          <p>Miftahul shodiq</p>
+          <span>Anggota</span>
+        </div>
+
+        <div class="team-card">
+          <div class="avatar">M</div>
+          <h3>Nama Anggota 4</h3>
+          <p>Moh rafatan anugrah.R</p>
+          <span>Anggota</span>
+        </div>
+        <div class="team-card">
+          <div class="avatar">M</div>
+          <h3>Nama Anggota 4</h3>
+          <p>Moh yusuf kazai</p>
+          <span>Anggota</span>
+        </div>
+        <div class="team-card">
+          <div class="avatar">M</div>
+          <h3>Nama Anggota 4</h3>
+          <p>Mayla fahira</p>
+          <span>Anggota</span>
+        </div>
+        <div class="team-card">
+          <div class="avatar">M</div>
+          <h3>Nama Anggota 4</h3>
+          <p>Mohammad ikbal</p>
+          <span>Anggota</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <p>
+        © 2026 Website Kelompok 3 Tema Polusi Lingkungan<br>
+        Dibuat untuk tugas mata pelajaran informatika.
+      </p>
+    </div>
+  </footer>
+
+</body>
+</html>
